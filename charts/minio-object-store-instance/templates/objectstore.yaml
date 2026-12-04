@@ -1,0 +1,55 @@
+apiVersion: aistor.min.io/v1
+kind: ObjectStore
+metadata:
+  name: {{ .Values.name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  configuration:
+    name: {{ .Values.name }}-env-configuration
+  mountPath: /export
+  pvcProtection: {{ .Values.pvcProtection }}
+  pools:
+    {{- range .Values.pools }}
+    - name: {{ .name }}
+      servers: {{ .servers }}
+      volumesPerServer: {{ .volumesPerServer }}
+      volumeClaimTemplate:
+        metadata:
+          name: data
+        spec:
+          accessModes: [ReadWriteOnce]
+          {{- with .storageClassName }}
+          storageClassName: {{ . }}
+          {{- end }}
+          resources:
+            requests:
+              storage: {{ .size }}
+      {{- with .resources }}
+      resources: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- end }}
+  certificates:
+    disableAutoCert: false
+    config:
+      dnsNames:
+        - s3.{{ include "global.appsDomain" . }}
+        - console.{{ include "global.appsDomain" . }}
+  services:
+    minio:
+      name: {{ .Values.name }}
+      serviceType: ClusterIP
+    console:
+      name: {{ .Values.name }}-console
+      serviceType: ClusterIP
+  env:
+    - name: MINIO_BROWSER_REDIRECT_URL
+      value: https://console.{{ include "global.appsDomain" . }}
+    - name: MINIO_DOMAIN
+      value: s3.{{ include "global.appsDomain" . }}

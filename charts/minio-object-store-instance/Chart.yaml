@@ -1,0 +1,6 @@
+apiVersion: v2
+name: minio-object-store-instance
+description: Master chart to deploy and configure MinIO AIStor
+version: 1.0.0
+home: >-
+  https://github.com/lightning-it/helm-charts/tree/main/charts/minio-object-store-instance

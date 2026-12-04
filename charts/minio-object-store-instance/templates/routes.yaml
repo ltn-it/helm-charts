@@ -1,0 +1,36 @@
+---
+{{- if .Values.routes.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ .Values.name }}-s3-api
+spec:
+  host: s3.{{ include "global.appsDomain" . }}
+  to:
+    kind: Service
+    name: {{ .Values.name }}
+    weight: 100
+  port:
+    targetPort: https-minio
+  tls:
+    termination: passthrough
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ .Values.name }}-console
+spec:
+  host: console.{{ include "global.appsDomain" . }}
+  to:
+    kind: Service
+    name: {{ .Values.name }}-console
+    weight: 100
+  port:
+    targetPort: https-console
+  tls:
+    termination: passthrough
+    insecureEdgeTerminationPolicy: Redirect
+  wildcardPolicy: None
+{{- end }}
