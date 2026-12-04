@@ -1,5 +1,12 @@
 ---
+name: aistor
 vanillaK8s: false
+license:
+  secretStoreRef:
+    name: hashicorp-vault
+    kind: ClusterSecretStore
+  remoteKey: null
+  remoteProperty: license
 # Using sub-chart helper-operator
 helper-operator:
   operators:

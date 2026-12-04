@@ -5,7 +5,7 @@ kind: Route
 metadata:
   name: {{ .Values.name }}-s3-api
 spec:
-  host: s3.{{ include "global.appsDomain" . }}
+  host: {{ .Values.routes.s3 }}.{{ include "global.appsDomain" . }}
   to:
     kind: Service
     name: {{ .Values.name }}
@@ -13,8 +13,11 @@ spec:
   port:
     targetPort: https-minio
   tls:
-    termination: passthrough
+    termination: {{ .Values.routes.termination }}
     insecureEdgeTerminationPolicy: Redirect
+{{- if and (eq .Values.routes.termination "reencrypt") .Values.routes.destinationCACertificate }}
+    destinationCACertificate: {{ .Values.routes.destinationCACertificate | toYaml | indent 4 }}
+{{- end }}
   wildcardPolicy: None
 ---
 apiVersion: route.openshift.io/v1
@@ -22,7 +25,7 @@ kind: Route
 metadata:
   name: {{ .Values.name }}-console
 spec:
-  host: console.{{ include "global.appsDomain" . }}
+  host: {{ .Values.routes.console }}.{{ include "global.appsDomain" . }}
   to:
     kind: Service
     name: {{ .Values.name }}-console
@@ -30,7 +33,10 @@ spec:
   port:
     targetPort: https-console
   tls:
-    termination: passthrough
+    termination: {{ .Values.routes.termination }}
     insecureEdgeTerminationPolicy: Redirect
+{{- if and (eq .Values.routes.termination "reencrypt") .Values.routes.destinationCACertificate }}
+    destinationCACertificate: {{ .Values.routes.destinationCACertificate | toYaml | indent 4 }}
+{{- end }}
   wildcardPolicy: None
 {{- end }}

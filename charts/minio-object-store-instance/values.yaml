@@ -3,12 +3,6 @@ name: aiostor-dev
 global:
   baseDomain: pleaseoverwrite.com
   ingressSuffix: apps
-license:
-  secretStoreRef:
-    name: hashicorp-vault
-    kind: ClusterSecretStore
-  remoteKey: null
-  remoteProperty: license
 configuration:
   secretStoreRef:
     name: hashicorp-vault
@@ -30,3 +24,7 @@ pools:
 pvcProtection: false
 routes:
   enabled: true
+  termination: reencrypt
+  console: console
+  s3: s3
+  destinationCACertificate: null
