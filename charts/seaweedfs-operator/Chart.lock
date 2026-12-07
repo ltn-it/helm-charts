@@ -1,6 +1,6 @@
 dependencies:
 - name: seaweedfs-operator
   repository: https://seaweedfs.github.io/seaweedfs-operator/
-  version: 0.1.43
-digest: sha256:90d54acaa399540e1bd6c23ab14f4e01c7e489d241dc9922e66193fb5e645142
-generated: "2026-09-30T00:29:37.585072997Z"
+  version: 0.2.2
+digest: sha256:459b7b983d06676ee7e5555daa2452d9bc2bfd7c5fe6056bd834fa306d20e730
+generated: "2026-12-07T22:36:43.00718999Z"
