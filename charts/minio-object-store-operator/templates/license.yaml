@@ -1,0 +1,9 @@
+---
+kind: Secret
+apiVersion: v1
+metadata:
+  name: minio-license
+  namespace: aistor
+stringData:
+  minio.license: {{ .Values.license.vault_path }}
+type: Opaque

@@ -2,6 +2,7 @@
 name: aistor
 vanillaK8s: false
 license:
+  vault_path: <path:betrieb/data/ocp-test01/aistor#license>
   secretStoreRef:
     name: hashicorp-vault
     kind: ClusterSecretStore
