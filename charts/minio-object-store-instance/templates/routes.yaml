@@ -11,7 +11,7 @@ spec:
     name: {{ .Values.name }}
     weight: 100
   port:
-    targetPort: https-minio
+    targetPort: {{ if .Values.disableAutoCert }}http-minio{{ else }}https-minio{{ end }}
   tls:
     termination: {{ .Values.routes.termination }}
     insecureEdgeTerminationPolicy: Redirect
@@ -31,7 +31,7 @@ spec:
     name: {{ .Values.name }}-console
     weight: 100
   port:
-    targetPort: https-console
+    targetPort: {{ if .Values.disableAutoCert }}http-console{{ else }}https-console{{ end }}
   tls:
     termination: {{ .Values.routes.termination }}
     insecureEdgeTerminationPolicy: Redirect
