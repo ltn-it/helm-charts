@@ -8,6 +8,7 @@ spec:
   configuration:
     name: {{ .Values.name }}-env-configuration
   mountPath: /export
+  subPath: ""
   pvcProtection: {{ .Values.pvcProtection }}
   pools:
     {{- range .Values.pools }}
@@ -35,12 +36,18 @@ spec:
       tolerations: {{- toYaml . | nindent 8 }}
       {{- end }}
     {{- end }}
+  {{- if .Values.metrics.enabled }}
+  metrics:
+    enabled: true
+    port: 9000
+    protocol:
+  {{- end }}
   certificates:
-    disableAutoCert: false
+    disableAutoCert: {{ .Values.disableAutoCert }}
     config:
       dnsNames:
-        - s3.{{ include "global.appsDomain" . }}
-        - console.{{ include "global.appsDomain" . }}
+        - {{ .Values.routes.s3 }}.{{ include "global.appsDomain" . }}
+        - {{ .Values.routes.console }}.{{ include "global.appsDomain" . }}
   services:
     minio:
       name: {{ .Values.name }}
@@ -50,6 +57,6 @@ spec:
       serviceType: ClusterIP
   env:
     - name: MINIO_BROWSER_REDIRECT_URL
-      value: https://console.{{ include "global.appsDomain" . }}
+      value: https://{{ .Values.routes.console }}.{{ include "global.appsDomain" . }}
     - name: MINIO_DOMAIN
-      value: s3.{{ include "global.appsDomain" . }}
+      value: {{ .Values.routes.s3 }}.{{ include "global.appsDomain" . }}

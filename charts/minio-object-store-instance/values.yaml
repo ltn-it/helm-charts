@@ -22,6 +22,9 @@ pools:
       limits:
         memory: 2Gi
 pvcProtection: false
+disableAutoCert: false
+metrics:
+  enabled: true
 routes:
   enabled: true
   termination: reencrypt
