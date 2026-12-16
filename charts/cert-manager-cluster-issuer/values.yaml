@@ -36,7 +36,7 @@ issuer:
         path: approle
         id: pleaseoverwrite
       caBundleSecretRef:
-        syncwave: '1'
+        syncwave: '-10'
         name: cert-manager-vault-ssl-cert
         value: pleaseoverwrite
 
