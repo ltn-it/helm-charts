@@ -21,6 +21,7 @@ pools:
         memory: 1Gi
       limits:
         memory: 2Gi
+    securityContext: null
 pvcProtection: false
 disableAutoCert: false
 routes:
